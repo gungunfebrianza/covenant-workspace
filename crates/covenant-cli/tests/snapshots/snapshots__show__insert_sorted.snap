@@ -1,0 +1,92 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: out
+---
+$ covenant show sorted.insert_sorted
+exit 0
+id             sorted.insert_sorted
+file           examples/seed/obligations/sorted/insert_sorted.md
+target         python:examples.seed.sorted_list:insert_sorted
+witness        python:examples.seed.reference:insert_sorted
+tier           T1
+contract_hash  db3d74956ea88e924189b5b532b76762238d620eb877c200db295eded837d4e3
+signature      insert_sorted(xs: list[int], x: int) -> list[int]
+requires       1 block(s)
+ensures        sorted, permutation
+raises         (none)
+modifies       nothing
+generators     x, xs
+helpers        1 block(s)
+
+$ covenant show sorted.insert_sorted --json
+exit 0
+{
+  "schema": "covenant.obligation/1",
+  "contract_hash": "db3d74956ea88e924189b5b532b76762238d620eb877c200db295eded837d4e3",
+  "obligation": {
+    "covenant": 1,
+    "id": "sorted.insert_sorted",
+    "file": "examples/seed/obligations/sorted/insert_sorted.md",
+    "target": {
+      "language": "python",
+      "module": "examples.seed.sorted_list",
+      "attribute": "insert_sorted"
+    },
+    "witness": {
+      "language": "python",
+      "module": "examples.seed.reference",
+      "attribute": "insert_sorted"
+    },
+    "tier": "T1",
+    "signature": {
+      "name": "insert_sorted",
+      "params": [
+        {
+          "name": "xs",
+          "type": "list[int]"
+        },
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "returns": "list[int]"
+    },
+    "requires": [
+      {
+        "expr": "is_sorted(xs)",
+        "line": 17
+      }
+    ],
+    "ensures": [
+      {
+        "name": "sorted",
+        "expr": "is_sorted(result)",
+        "line": 21
+      },
+      {
+        "name": "permutation",
+        "expr": "Counter(result) == Counter(xs) + Counter([x])",
+        "line": 25
+      }
+    ],
+    "raises": [],
+    "modifies": [],
+    "generators": {
+      "x": {
+        "strategy": "st.integers(-50, 50)",
+        "line": 37
+      },
+      "xs": {
+        "strategy": "st.lists(st.integers(-50, 50), max_size=20).map(sorted)",
+        "line": 33
+      }
+    },
+    "helpers": [
+      {
+        "code": "from collections import Counter\ndef is_sorted(v): return all(a <= b for a, b in zip(v, v[1:]))",
+        "line": 41
+      }
+    ]
+  }
+}

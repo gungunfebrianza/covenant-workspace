@@ -6,7 +6,9 @@ Markdown.
 
 **Contract hash.** SHA-256 over the canonical JSON of the semantic parts only: id, target,
 witness, signature, requires, ensures, raises, modifies, generators, helpers. Prose and
-tier are left out, so editing the explanation does not invalidate evidence.
+tier are left out, so editing the explanation does not invalidate evidence. The file format
+and the exact hash input are specified in `docs/OBLIGATION_FORMAT.md`. JCS is provided by
+the `serde_json_canonicalizer` crate, which is tested against the RFC 8785 examples.
 
 **Implementation hash.** The adapter computes it. In Phase 1 it is the SHA-256 of the
 source file that defines the target. Known limitation: a change in another imported

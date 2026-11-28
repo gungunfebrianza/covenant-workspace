@@ -17,7 +17,7 @@ No MCP server, no UI, no web server.
 Titles for 1.2–1.6 are tentative until each prompt arrives.
 
 - [x] 1.0 Bootstrap, invariants and decisions (no product logic)
-- [ ] 1.1 Obligation model, Markdown parser, contract hashing, `covenant.toml`
+- [x] 1.1 Obligation model, Markdown parser, contract hashing, `covenant.toml`
 - [ ] 1.2 Ledger: hash chain, ed25519 signatures, verification (tentative)
 - [ ] 1.3 CAP spec and Python adapter (tentative)
 - [ ] 1.4 Probes and the evidence store (tentative)

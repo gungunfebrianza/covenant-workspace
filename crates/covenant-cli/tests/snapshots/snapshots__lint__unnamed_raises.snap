@@ -1,0 +1,27 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 0
+obligations/unnamed_raises.md:24:1: warning[unnamed-raises]: this `raises` block has no name; it is called `raises_1`
+0 errors, 1 warning, 1 file
+
+$ covenant lint --json
+exit 0
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 0,
+  "warnings": 1,
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "unnamed-raises",
+      "message": "this `raises` block has no name; it is called `raises_1`",
+      "file": "obligations/unnamed_raises.md",
+      "line": 24,
+      "column": 1
+    }
+  ]
+}

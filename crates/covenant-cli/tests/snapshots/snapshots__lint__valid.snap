@@ -1,0 +1,17 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 0
+0 errors, 0 warnings, 1 file
+
+$ covenant lint --json
+exit 0
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 0,
+  "warnings": 0,
+  "diagnostics": []
+}

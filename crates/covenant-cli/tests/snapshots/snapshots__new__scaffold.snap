@@ -1,0 +1,43 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: "scaffold.replace(\"\\r\\n\", \"\\n\")"
+---
++++
+covenant = 1
+id = "demo.foo"
+target = "python:demo:foo"
+# witness = "python:<module>:<attribute>"   # TODO: a reference implementation
+tier = "T0"
++++
+
+# foo
+
+TODO: say what `foo` does, in prose. Prose is not part of the contract.
+
+~~~signature
+foo(x: TODO) -> TODO
+~~~
+
+~~~requires
+TODO
+~~~
+
+~~~ensures todo
+TODO
+~~~
+
+~~~raises TODO todo_raises
+TODO
+~~~
+
+~~~modifies
+nothing
+~~~
+
+~~~generate x
+TODO
+~~~
+
+~~~helpers
+# TODO: imports and helper functions available to every block
+~~~

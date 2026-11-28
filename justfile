@@ -17,8 +17,8 @@ test-rust:
     cargo test --workspace
 
 lint-py:
-    {{py}} ruff check adapters
-    {{py}} ruff format --check adapters
+    {{py}} ruff check adapters examples/seed
+    {{py}} ruff format --check adapters examples/seed
 
 test-py:
     {{py}} pytest adapters/python

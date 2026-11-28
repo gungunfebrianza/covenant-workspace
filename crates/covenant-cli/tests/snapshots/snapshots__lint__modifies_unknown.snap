@@ -1,0 +1,27 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 1
+obligations/modifies_unknown.md:16:1: error[modifies-unknown]: `modifies` names `m`, which is not a parameter
+1 error, 0 warnings, 1 file
+
+$ covenant lint --json
+exit 1
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 1,
+  "warnings": 0,
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "modifies-unknown",
+      "message": "`modifies` names `m`, which is not a parameter",
+      "file": "obligations/modifies_unknown.md",
+      "line": 16,
+      "column": 1
+    }
+  ]
+}

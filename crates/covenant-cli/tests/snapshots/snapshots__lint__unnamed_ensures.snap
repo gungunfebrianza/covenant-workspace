@@ -1,0 +1,27 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 0
+obligations/unnamed_ensures.md:12:1: warning[unnamed-ensures]: this `ensures` block has no name; it is called `ensures_1`
+0 errors, 1 warning, 1 file
+
+$ covenant lint --json
+exit 0
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 0,
+  "warnings": 1,
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "unnamed-ensures",
+      "message": "this `ensures` block has no name; it is called `ensures_1`",
+      "file": "obligations/unnamed_ensures.md",
+      "line": 12,
+      "column": 1
+    }
+  ]
+}

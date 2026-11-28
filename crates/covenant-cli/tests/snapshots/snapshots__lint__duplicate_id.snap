@@ -1,0 +1,36 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 1
+obligations/dup_id/a.md:3:6: error[duplicate-id]: id `fixture.same` is also declared in obligations/dup_id/b.md
+obligations/dup_id/b.md:3:6: error[duplicate-id]: id `fixture.same` is also declared in obligations/dup_id/a.md
+2 errors, 0 warnings, 2 files
+
+$ covenant lint --json
+exit 1
+{
+  "schema": "covenant.lint/1",
+  "files": 2,
+  "errors": 2,
+  "warnings": 0,
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "duplicate-id",
+      "message": "id `fixture.same` is also declared in obligations/dup_id/b.md",
+      "file": "obligations/dup_id/a.md",
+      "line": 3,
+      "column": 6
+    },
+    {
+      "severity": "error",
+      "code": "duplicate-id",
+      "message": "id `fixture.same` is also declared in obligations/dup_id/a.md",
+      "file": "obligations/dup_id/b.md",
+      "line": 3,
+      "column": 6
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 1
+obligations/block_header.md:12:1: error[block-header]: `requires` takes no arguments
+1 error, 0 warnings, 1 file
+
+$ covenant lint --json
+exit 1
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 1,
+  "warnings": 0,
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "block-header",
+      "message": "`requires` takes no arguments",
+      "file": "obligations/block_header.md",
+      "line": 12,
+      "column": 1
+    }
+  ]
+}

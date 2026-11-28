@@ -1,0 +1,20 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: out
+---
+$ covenant lint fixture.clamp
+exit 0
+0 errors, 0 warnings, 1 file
+
+$ covenant lint fixture.absolute
+exit 1
+obligations/no_ensures.md:1:1: error[no-ensures]: no `ensures` block
+1 error, 0 warnings, 1 file
+
+$ covenant lint no.such.id --json
+exit 2
+{
+  "schema": "covenant.error/1",
+  "kind": "usage",
+  "message": "no obligation with id `no.such.id`"
+}

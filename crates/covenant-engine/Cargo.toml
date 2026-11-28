@@ -5,3 +5,9 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+covenant-model.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

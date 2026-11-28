@@ -1,0 +1,27 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 1
+obligations/no_ensures.md:1:1: error[no-ensures]: no `ensures` block
+1 error, 0 warnings, 1 file
+
+$ covenant lint --json
+exit 1
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 1,
+  "warnings": 0,
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "no-ensures",
+      "message": "no `ensures` block",
+      "file": "obligations/no_ensures.md",
+      "line": 1,
+      "column": 1
+    }
+  ]
+}

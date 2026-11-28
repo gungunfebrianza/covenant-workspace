@@ -1,0 +1,27 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 0
+obligations/no_witness.md:1:1: warning[no-witness]: no `witness`; output-mutation probes will be unavailable
+0 errors, 1 warning, 1 file
+
+$ covenant lint --json
+exit 0
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 0,
+  "warnings": 1,
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "no-witness",
+      "message": "no `witness`; output-mutation probes will be unavailable",
+      "file": "obligations/no_witness.md",
+      "line": 1,
+      "column": 1
+    }
+  ]
+}

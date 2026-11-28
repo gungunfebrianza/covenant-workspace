@@ -1,0 +1,27 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: lint_transcript(dir.path())
+---
+$ covenant lint
+exit 1
+obligations/format_version.md:2:12: error[format-version]: `covenant = 2` is not supported; this build reads format version 1
+1 error, 0 warnings, 1 file
+
+$ covenant lint --json
+exit 1
+{
+  "schema": "covenant.lint/1",
+  "files": 1,
+  "errors": 1,
+  "warnings": 0,
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "format-version",
+      "message": "`covenant = 2` is not supported; this build reads format version 1",
+      "file": "obligations/format_version.md",
+      "line": 2,
+      "column": 12
+    }
+  ]
+}

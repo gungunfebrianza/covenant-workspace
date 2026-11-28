@@ -1,0 +1,55 @@
+---
+source: crates/covenant-cli/tests/snapshots.rs
+expression: out
+---
+$ covenant lint
+exit 2
+[stderr]
+error: no covenant.toml in <root>; run `covenant init`
+
+$ covenant init --json
+exit 0
+{
+  "schema": "covenant.init/1",
+  "created": [
+    "covenant.toml",
+    "obligations",
+    ".covenant/evidence",
+    "policy.toml"
+  ],
+  "existing": []
+}
+
+$ covenant init
+exit 0
+exists   covenant.toml
+exists   obligations
+exists   .covenant/evidence
+exists   policy.toml
+
+$ covenant new demo.foo --target python:demo:foo
+exit 0
+created  obligations/demo/foo.md
+
+$ covenant lint
+exit 0
+obligations/demo/foo.md:1:1: warning[no-witness]: no `witness`; output-mutation probes will be unavailable
+0 errors, 1 warning, 1 file
+
+$ covenant new demo.foo --target python:demo:foo --json
+exit 2
+{
+  "schema": "covenant.error/1",
+  "kind": "usage",
+  "message": "id `demo.foo` is already declared in obligations/demo/foo.md"
+}
+
+$ covenant new Demo --target python:demo:foo
+exit 2
+[stderr]
+error: `Demo` is not a valid obligation id; use dotted lowercase, like `sorted.insert_sorted`
+
+$ covenant new demo.bar --target python:demo
+exit 2
+[stderr]
+error: --target: `python:demo` must have the shape `<language>:<module path>:<attribute>`
