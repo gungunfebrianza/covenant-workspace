@@ -1,0 +1,6 @@
+target/
+.venv/
+__pycache__/
+.hypothesis/
+.covenant/cache/
+# The rest of .covenant/ (ledger, evidence) is meant to be committed.

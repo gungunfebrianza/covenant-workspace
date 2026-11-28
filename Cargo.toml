@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+covenant-model = { path = "crates/covenant-model" }
+clap = { version = "4", features = ["derive"] }
+
+# dev-only
+assert_cmd = "2"
+predicates = "3"
